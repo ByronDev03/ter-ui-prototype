@@ -134,6 +134,8 @@ const calendarDropdown = document.getElementById("calendarDropdown");
 const passengerField = document.getElementById("passengerField");
 const passengerText = document.getElementById("passengerText");
 const passengerDropdown = document.getElementById("passengerDropdown");
+const toast = document.getElementById("toast");
+const toastMessage = document.getElementById("toastMessage");
 
 calendarDropdown.addEventListener(
   "click",
@@ -160,6 +162,24 @@ const passengers = {
 } 
 
 const MAX_PASSENGERS = 10;
+
+let toastTimeout;
+
+function showToast(message){
+  toastMessage.textContent =
+    message;
+  toast.classList.add("show");
+  clearTimeout(
+    toastTimeout
+  );
+
+  toastTimeout =
+    setTimeout(() => {
+      toast.classList.remove(
+        "show"
+      );
+    },2500);
+}
 
 function getTotalPassengers() {
   return Object.values(passengers)
@@ -258,9 +278,7 @@ document
             type === "menores" &&
             passengers.adultos === 0
           ){
-            alert(
-                "Debe existir al menos un adulto para agregar menores."
-              );
+            showToast("Debe existir al menos un adulto para agregar menores.");
               return;
           }
 
@@ -273,7 +291,7 @@ document
               passengers.adultos === 1 &&
               passengers.menores > 0
             ){
-              alert("Los menores deben viajar acompañados por al menos un adulto.");
+              showToast("Los menores deben viajar acompañados por al menos un adulto.");
 
               return;
             }
@@ -293,6 +311,10 @@ document
         }
 
       updatePassengerText();
+
+      if (getTotalPassengers() === MAX_PASSENGERS){
+        showToast("Has alcanzado el límite de 10 pasajeros.");
+      } 
       }
     );
   });

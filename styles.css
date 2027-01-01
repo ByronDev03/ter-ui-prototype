@@ -1149,6 +1149,46 @@ ul{
   filter: blur(0);
 }
 
+/*=========================
+  TOAST
+=========================*/
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:30px;
+  transform:
+    translateX(-50%)
+    translateY(120px);
+  display:flex;
+  align-items:center;
+  gap:.75rem;
+  background:#C62828;
+  color:#fff;
+  padding:1rem 1.4rem;
+  border-radius:16px;
+  box-shadow:
+    0 20px 45px
+    rgba(0,0,0,.18);
+  font-weight:600;
+  z-index:9999;
+  opacity:0;
+  pointer-events:none;
+  transition:
+    transform .35s ease,
+    opacity .35s ease;
+}
+
+.toast.show{
+  opacity:1;
+  transform:
+    translateX(-50%)
+    translateY(0);
+}
+
+.toast i{
+  font-size:1.2rem;
+}
+
 /* =========================
   RESPONSIVE 769px
 ========================= */
