@@ -159,14 +159,18 @@ const passengers = {
   estudiantes: 0
 } 
 
+const MAX_PASSENGERS = 10;
+
+function getTotalPassengers() {
+  return Object.values(passengers)
+   .reduce(
+    (sum, value) => sum + value,
+    0
+   );
+}
+
 function updatePassengerText(){
-  const total =
-    Object.values(passengers)
-      .reduce(
-        (sum, value) =>
-          sum + value,
-        0
-      );
+  const total = getTotalPassengers();
 
   if(total === 1){
     passengerText.textContent =
@@ -196,7 +200,38 @@ function updatePassengerText(){
     "estudiantesCount"
   ).textContent =
     passengers.estudiantes;
-}
+
+  document
+  .querySelectorAll(
+  '.counter-btn[data-action="decrease"]'
+  )
+  .forEach(button=>{
+
+    const type =
+        button.dataset.type;
+
+    let disable = false;
+
+    if(type === "adultos"){
+        disable =
+        passengers.adultos <= 1;
+    }
+    else{
+        disable =
+        passengers[type] === 0;
+    }
+
+    button.disabled = disable;
+  });
+
+  document
+  .querySelectorAll(
+  '.counter-btn[data-action="increase"]'
+  )
+  .forEach(button=>{
+      button.disabled = total >= MAX_PASSENGERS;
+  });
+}       
 
 document
   .querySelectorAll(
@@ -214,21 +249,36 @@ document
         const action =
           button.dataset.action;
 
-        if(
-          action ===
-          "increase"
-        ){
+        if( action === "increase"){
+          if(getTotalPassengers() >= MAX_PASSENGERS){
+            return;
+          }
+
+          if(
+            type === "menores" &&
+            passengers.adultos === 0
+          ){
+            alert(
+                "Debe existir al menos un adulto para agregar menores."
+              );
+              return;
+          }
+
           passengers[type]++;
         }
         else{
 
-          if(
-            type ===
-            "adultos"
-          ){
+          if(type === "adultos"){
             if(
-              passengers.adultos > 1
+              passengers.adultos === 1 &&
+              passengers.menores > 0
             ){
+              alert("Los menores deben viajar acompañados por al menos un adulto.");
+
+              return;
+            }
+
+            if(passengers.adultos > 1){
               passengers.adultos--;
             }
           }
@@ -242,12 +292,13 @@ document
           }
         }
 
-        updatePassengerText();
+      updatePassengerText();
       }
     );
   });
+  updatePassengerText();
 
-swapBtn?.addEventListener(
+ swapBtn?.addEventListener(
   "click",
   () => {
 

@@ -605,6 +605,19 @@ ul{
   color:#fff;
 }
 
+.counter-btn:disabled{
+  opacity:.35;
+  cursor:not-allowed;
+  border-color:#cfcfcf;
+  color:#b5b5b5;
+  background:#fafafa;
+}
+
+.counter-btn:disabled:hover{
+  background:#fafafa;
+  color:#b5b5b5;
+}
+
 .counter-value{
   width:24px;
   text-align:center;
