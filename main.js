@@ -827,7 +827,6 @@ document.addEventListener(
   }
 );
 
-
 const faqItems = document.querySelectorAll('.faq-item');
 
 faqItems.forEach(item => {
@@ -858,9 +857,6 @@ faqItems.forEach(item => {
 
 });
 
-
-
-
 const footerAccordions =
 document.querySelectorAll(".footer-accordion");
 
@@ -876,9 +872,6 @@ footerAccordions.forEach(item => {
   });
 
 });
-
-
-
 
 const reveals = document.querySelectorAll(".reveal");
 
@@ -896,9 +889,6 @@ function revealOnScroll() {
 window.addEventListener("scroll", revealOnScroll);
 
 revealOnScroll();
-
-
-
 
 const track = document.querySelector('.mobile-track');
 const cards = document.querySelectorAll('.mobile-card');
@@ -926,9 +916,6 @@ if(track && cards.length && mobileDots.length){
   });
 
 }
-
-
-
 
 const slides =
 document.querySelectorAll('.hero-slide');
@@ -971,3 +958,51 @@ if (slides.length && heroDots.length) {
   }, 4500);
 
 }
+
+// BUSCAR VIAJE
+const searchTrip = document.getElementById("searchTrip");
+
+searchTrip?.addEventListener("click", () => {
+
+  if (!selectedOrigin || !selectedDestination) {
+    showToast("Selecciona un origen y un destino.");
+    return;
+  }
+
+  if (!selectedDate) {
+    showToast("Selecciona una fecha de viaje.");
+    return;
+  }
+
+  const routeSupported =
+    selectedDestination === "Cuernavaca Casino, Mor." &&
+    [
+      "Cuautla, Mor.",
+      "Cuautlixco, Mor.",
+      "Oaxtepec, Mor.",
+      "San Carlos, Mor."
+    ].includes(selectedOrigin);
+
+  if (!routeSupported) {
+    showToast("Por el momento, esta ruta no tiene corridas disponibles.");
+    return;
+  }
+
+  const searchData = {
+    origen: selectedOrigin,
+    destino: selectedDestination,
+    fecha: [
+      selectedDate.getFullYear(),
+      String(selectedDate.getMonth() + 1).padStart(2, "0"),
+      String(selectedDate.getDate()).padStart(2, "0")
+    ].join("-"),
+    pasajeros: { ...passengers }
+  };
+
+  sessionStorage.setItem(
+    "terSearch",
+    JSON.stringify(searchData)
+  );
+
+  window.location.href = "schedules/schedules.html";
+});

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horarios disponibles | TER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/schedules/schedules.css">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo_ter.svg">
+</head>
+
+<body>
+
+  <header class="corridas-header">
+    <a href="/index.html" class="logo">
+      <img src="/assets/logo_ter.avif" alt="TER Logo">
+    </a>
+
+    <a href="/index.html" class="back-link">
+      <i class="bi bi-arrow-left"></i>
+      Regresar
+    </a>
+  </header>
+
+  <main class="corridas-main">
+
+    <section class="trip-summary">
+
+      <div class="page-heading">
+        <span class="eyebrow">TU PRÓXIMO VIAJE</span>
+        <h1>Horarios disponibles</h1>
+        <p>Consulta los horarios disponibles para tu recorrido.</p>
+      </div>
+
+      <div class="route-summary">
+
+        <div class="route-point">
+          <span>Origen</span>
+          <h2 id="tripOrigin">Cuautla</h2>
+        </div>
+
+        <div class="route-arrow">
+          <i class="bi bi-arrow-right"></i>
+        </div>
+
+        <div class="route-point">
+          <span>Destino</span>
+          <h2 id="tripDestination">Cuernavaca Casino</h2>
+        </div>
+
+      </div>
+
+      <div class="trip-details">
+        <div>
+          <i class="bi bi-calendar-event"></i>
+          <span id="tripDate"></span>
+        </div>
+
+        <div>
+          <i class="bi bi-people"></i>
+          <span id="tripPassengers"></span>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="schedule-section">
+
+      <div class="schedule-heading">
+        <div>
+          <h2>Selecciona tu horario</h2>
+          <p>Consulta los horarios de salida por terminal.</p>
+        </div>
+
+        <div class="trip-price">
+          <span>Precio por pasajero</span>
+          <strong>$105 MXN</strong>
+        </div>
+      </div>
+
+      <div class="schedule-notice">
+        <i class="bi bi-info-circle"></i>
+        <p>
+          Los horarios corresponden a las salidas de cada terminal
+          para abordar durante el recorrido hacia Cuernavaca Casino.
+        </p>
+      </div>
+
+      <div id="scheduleList" class="schedule-list"></div>
+
+    </section>
+
+  </main>
+
+  <script src="/schedules/schedules.js"></script>
+
+</body>
+</html>
